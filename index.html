@@ -211,7 +211,7 @@
         <p class="operacion" id="p3-cuenta"></p>
       </li>
       <li>
-        <h3>Lo que transfiere cada familia</h3>
+        <h3>Lo que le falta pagar a cada familia</h3>
         <p>Se suman los tres montos y se resta lo que ya pagó.</p>
         <ul id="p4"></ul>
       </li>
@@ -283,7 +283,7 @@
   function mostrarPagos(c) {
     $('pagos').innerHTML = [1, 2].map(i => `<li class="${llego(i) ? 'pagado' : ''}">
       <div class="quien"><strong>${FAMILIAS[i].nombre}</strong><span>${FAMILIAS[i].personas}</span></div>
-      <div class="cierre">${llego(i) ? '<span class="sello">Pagado</span>' : '<span class="rotulo">Transfiere</span>'}<span class="monto">${num(-c.saldo[i])}</span></div>
+      <div class="cierre">${llego(i) ? '<span class="sello">Pagado</span>' : '<span class="rotulo">Falta pagar</span>'}<span class="monto">${num(-c.saldo[i])}</span></div>
       <div class="etiquetas"><span>Le toca en total <b>${num(c.corresponde[i])}</b></span>${
         c.pagado[i] ? `<span>Ya puso <b>${num(c.pagado[i])}</b> del globo loco</span>` : ''}${
         c.globo[i] ? '' : '<span>No paga globo loco</span>'}</div></li>`).join('');

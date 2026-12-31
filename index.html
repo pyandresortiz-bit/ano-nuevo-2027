@@ -63,7 +63,7 @@
   /* Transferencias */
   .hoja { margin-top: 14px; background: var(--claro); color: var(--tinta); border-radius: 14px; overflow: hidden; }
   .hoja ul { list-style: none; }
-  .hoja li { display: flex; align-items: center; gap: 14px; padding: 20px; }
+  .hoja li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 20px; }
   .hoja li + li { border-top: 1px solid #dbd8d1; }
   .quien { flex: 1; min-width: 0; }
   .quien strong { display: block; font-weight: 600; }
@@ -77,6 +77,10 @@
     background: var(--tinta); color: #fff; font-weight: 700; white-space: nowrap;
   }
   .sello::before { content: ""; width: 5px; height: 10px; margin: -3px 3px 0 2px; border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+  .etiquetas span { padding: 4px 10px; border-radius: 6px; background: rgba(27, 32, 35, .08); font-size: .86rem; line-height: 1.35; }
+  .etiquetas b { font-weight: 650; }
+  .rotulo { color: var(--tinta-suave); font-size: .82rem; line-height: 1; }
   .cierre { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
   .recibe { display: flex; justify-content: space-between; gap: 14px; padding: 16px 20px; border-top: 1px solid #dbd8d1; font-weight: 600; }
 
@@ -123,6 +127,7 @@
     main { padding-top: 32px; }
     section { margin-top: 44px; }
     .hoja li { padding: 18px 16px; gap: 12px; }
+    .etiquetas span { padding-inline: 8px; font-size: .82rem; }
     .recibe { padding-inline: 16px; }
     table { font-size: .87rem; }
     th, td { padding-left: 6px; }
@@ -278,7 +283,10 @@
   function mostrarPagos(c) {
     $('pagos').innerHTML = [1, 2].map(i => `<li class="${llego(i) ? 'pagado' : ''}">
       <div class="quien"><strong>${FAMILIAS[i].nombre}</strong><span>${FAMILIAS[i].personas}</span></div>
-      <div class="cierre">${llego(i) ? '<span class="sello">Pagado</span>' : ''}<span class="monto">${num(-c.saldo[i])}</span></div></li>`).join('');
+      <div class="cierre">${llego(i) ? '<span class="sello">Pagado</span>' : '<span class="rotulo">Transfiere</span>'}<span class="monto">${num(-c.saldo[i])}</span></div>
+      <div class="etiquetas"><span>Le toca en total <b>${num(c.corresponde[i])}</b></span>${
+        c.pagado[i] ? `<span>Ya puso <b>${num(c.pagado[i])}</b> del globo loco</span>` : ''}${
+        c.globo[i] ? '' : '<span>No paga globo loco</span>'}</div></li>`).join('');
     const falta = suma([1, 2].filter(i => !llego(i)).map(i => -c.saldo[i]));
     $('recibe-texto').textContent = falta ? (falta === c.saldo[0] ? 'Andrés recibe' : 'Falta recibir') : 'Todo saldado';
     $('recibe').textContent = falta ? gs(falta) : '¡Feliz 2027!';

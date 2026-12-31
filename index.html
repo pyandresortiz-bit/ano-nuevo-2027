@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="UTF-8">
+<script>
+  // ANDRÉS: cuando una familia te transfiera, cambiá "no" por "si" y guardá.
+  const PAGADO = {
+    Quintana: "no",
+    Rodas: "no"
+  };
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14181b">
+<title>Asado para recibir el 2027 — Hernandarias</title>
+<style>
+  :root {
+    --noche: #14181b;
+    --claro: #f3f0ea;
+    --suave: #a3a8aa;
+    --linea: rgba(255, 255, 255, .13);
+    --acento: #dccba6;
+    --tinta: #1b2023;
+    --tinta-suave: #62696d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--noche); color: var(--claro);
+    font: 16px/1.5 "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  }
+  #cielo { position: fixed; inset: 0 0 auto; width: 100%; height: 100vh; pointer-events: none; }
+  main { position: relative; max-width: 640px; margin: 0 auto; padding: 44px 20px 64px; }
+  h1, h2, p, ul { margin: 0; padding: 0; }
+  h2 { font-size: 1.12rem; font-weight: 600; }
+  section { margin-top: 52px; }
+  .suave { color: var(--suave); font-size: .92rem; }
+
+  /* Portada */
+  header { text-align: center; }
+  h1 { font-size: clamp(1.15rem, 4.6vw, 1.45rem); font-weight: 500; }
+  #numero { display: block; width: 100%; height: auto; margin: 26px 0 22px; cursor: pointer; overflow: visible; }
+  #numero use { fill: none; stroke-linejoin: round; stroke-dasharray: 1; animation: trazo 1.5s cubic-bezier(.3, 0, .15, 1) backwards; }
+  @keyframes trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .t1 { stroke: var(--acento); stroke-width: 30; }
+  .t2 { stroke: var(--noche); stroke-width: 27; }
+  .t3 { stroke: var(--acento); stroke-width: 17; }
+  .t4 { stroke: var(--noche); stroke-width: 14; }
+  .t5 { stroke: var(--acento); stroke-width: 4; }
+  #cuenta { font-size: clamp(1.5rem, 7vw, 2.1rem); font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+  #cuenta-texto { margin-top: 2px; }
+
+  /* Transferencias */
+  .hoja { margin-top: 14px; background: var(--claro); color: var(--tinta); border-radius: 14px; overflow: hidden; }
+  .hoja ul { list-style: none; }
+  .hoja li { display: flex; align-items: center; gap: 14px; padding: 20px; }
+  .hoja li + li { border-top: 1px solid #dbd8d1; }
+  .quien { flex: 1; min-width: 0; }
+  .quien strong { display: block; font-weight: 600; }
+  .quien span { display: block; color: var(--tinta-suave); font-size: .88rem; line-height: 1.35; }
+  .monto { font-size: clamp(1.35rem, 6vw, 1.8rem); font-weight: 650; letter-spacing: -.025em; white-space: nowrap; }
+  .pagado { background: var(--acento); }
+  .pagado .quien span { color: #4a4636; }
+  .pagado .monto { font-size: 1.05rem; font-weight: 600; letter-spacing: 0; }
+  .sello {
+    display: flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 8px;
+    background: var(--tinta); color: #fff; font-weight: 700; white-space: nowrap;
+  }
+  .sello::before { content: ""; width: 5px; height: 10px; margin: -3px 3px 0 2px; border: solid; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .cierre { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+  .recibe { display: flex; justify-content: space-between; gap: 14px; padding: 16px 20px; border-top: 1px solid #dbd8d1; font-weight: 600; }
+
+  summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+  /* Tablas */
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: .94rem; }
+  th, td { padding: 11px 0 11px 10px; text-align: right; font-weight: 400; white-space: nowrap; }
+  th:first-child { text-align: left; padding-left: 0; white-space: normal; }
+  thead th { font-weight: 600; }
+  tbody th { color: var(--suave); }
+  tbody tr { border-top: 1px solid var(--linea); }
+  .fuerte th, .fuerte td { color: var(--claro); font-weight: 600; }
+  .fuerte .favor { color: var(--acento); }
+
+  /* Paso a paso */
+  .pasos { list-style: none; margin: 6px 0 0; padding: 0; counter-reset: paso; }
+  .pasos > li { position: relative; padding: 20px 0 20px 38px; counter-increment: paso; }
+  .pasos > li + li { border-top: 1px solid var(--linea); }
+  .pasos > li::before { content: counter(paso); position: absolute; left: 0; top: 15px; font-size: 1.35rem; font-weight: 600; color: var(--acento); }
+  h3 { margin: 0 0 3px; font-size: 1rem; font-weight: 600; }
+  .pasos p { color: var(--suave); font-size: .94rem; }
+  .pasos .operacion { margin-top: 8px; color: var(--claro); font-weight: 500; }
+  .operacion b { color: var(--acento); font-weight: 700; white-space: nowrap; }
+  .pasos small { display: block; color: var(--suave); font-size: .84rem; }
+  .pasos tbody th { color: var(--claro); }
+  .pasos tbody tr:last-child td, .pasos tbody tr:last-child th { padding-bottom: 0; }
+  #p4 { list-style: none; }
+  #p4 li { margin-top: 12px; }
+  #p4 strong { font-weight: 600; }
+  #p4 .operacion { margin-top: 1px; }
+
+  /* Gastos */
+  details { border-block: 1px solid var(--linea); }
+  summary { display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span::after { content: "+"; display: inline-block; width: 1.3em; text-align: right; font-weight: 400; color: var(--acento); }
+  details[open] summary span::after { content: "\2212"; }
+  details table { margin: 0 0 8px; }
+  details tbody th { color: var(--claro); }
+  details small { display: block; color: var(--suave); font-size: .84rem; }
+
+  @media (max-width: 480px) {
+    main { padding-top: 32px; }
+    section { margin-top: 44px; }
+    .hoja li { padding: 18px 16px; gap: 12px; }
+    .recibe { padding-inline: 16px; }
+    table { font-size: .87rem; }
+    th, td { padding-left: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #numero use { animation: none; }
+  }
+  @media print {
+    @page { size: A4; margin: 12mm 16mm; }
+    :root { --noche: #fff; --claro: #12242f; --suave: #52636d; --linea: #d5dbde; --acento: #8a7443; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    html { font-size: 11.5px; }
+    body { font-size: 1rem; }
+    main { max-width: none; padding: 0; }
+    section { margin-top: 16px; break-inside: avoid; }
+    .no-imprimir, #cielo { display: none !important; }
+    #numero { width: 46%; margin: 8px auto; }
+    #numero use { animation: none; }
+    .hoja { background: #fff; border: 1px solid #d5dbde; margin-top: 8px; }
+    .hoja li { padding: 9px 14px; }
+    .pagado { background: #ece4cf; }
+    .recibe { padding: 8px 14px; }
+    th, td { padding-block: 4px; }
+    .fuerte .favor { color: var(--claro); }
+    summary { padding: 8px 0; }
+    summary span::after { content: "" !important; }
+    .pasos > li { padding-block: 8px; }
+    .pasos > li::before { top: 5px; }
+    details small { display: inline; margin-left: 8px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main>
+  <noscript><p style="margin-bottom:24px">Para ver las cuentas, abrí este archivo en el navegador (Chrome o Safari).</p></noscript>
+  <header>
+    <h1>Asado para recibir el</h1>
+    <svg id="numero" viewBox="0 0 445 158" role="img" aria-label="2027">
+      <defs>
+        <g id="trazos">
+          <path pathLength="1" d="M21 56 A34 34 0 1 1 79 79 L24 137 H100"/>
+          <path pathLength="1" transform="translate(2)" d="M168 21 A35 35 0 0 1 203 56 V102 A35 35 0 0 1 133 102 V56 A35 35 0 0 1 168 21 Z"/>
+          <path pathLength="1" transform="translate(13)" d="M238 56 A34 34 0 1 1 296 79 L241 137 H317"/>
+          <path pathLength="1" transform="translate(5)" d="M343 21 H419 L370 141"/>
+        </g>
+      </defs>
+      <use href="#trazos" class="t1"/><use href="#trazos" class="t2"/><use href="#trazos" class="t3"/><use href="#trazos" class="t4"/><use href="#trazos" class="t5"/>
+    </svg>
+    <div class="no-imprimir">
+      <p id="cuenta" role="timer"></p>
+      <p class="suave" id="cuenta-texto">para la medianoche</p>
+    </div>
+  </header>
+
+  <section>
+    <h2>Transferencias a Andrés</h2>
+    <div class="hoja">
+      <ul id="pagos"></ul>
+      <p class="recibe"><span id="recibe-texto"></span><span id="recibe"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo se calculó</h2>
+    <ol class="pasos">
+      <li>
+        <h3>El asado</h3>
+        <p id="p1"></p>
+        <p class="operacion" id="p1-cuenta"></p>
+        <table><tbody id="p1-familias"></tbody></table>
+      </li>
+      <li>
+        <h3>Cotillón y decoración</h3>
+        <p id="p2"></p>
+        <p class="operacion" id="p2-cuenta"></p>
+      </li>
+      <li>
+        <h3>Globo loco</h3>
+        <p id="p3"></p>
+        <p class="operacion" id="p3-cuenta"></p>
+      </li>
+      <li>
+        <h3>Lo que transfiere cada familia</h3>
+        <p>Se suman los tres montos y se resta lo que ya pagó.</p>
+        <ul id="p4"></ul>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Resumen por familia</h2>
+    <table>
+      <thead><tr><th scope="col" class="suave">En guaraníes</th><th scope="col">Ortiz</th><th scope="col">Quintana</th><th scope="col">Rodas</th></tr></thead>
+      <tbody id="cuentas"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <details>
+      <summary>Detalle de gastos <span id="total-gastos"></span></summary>
+      <table><tbody id="gastos"></tbody></table>
+    </details>
+    <p class="suave" style="margin-top:14px">Hernandarias, 30/12/2026</p>
+  </section>
+</main>
+
+<script>
+  // DATOS: para corregir un monto o quién pagó, editar solo esta parte.
+  // Orden de familias en todas las listas: Ortiz, Quintana, Rodas.
+  const FAMILIAS = [
+    { nombre: 'Familia Ortiz', personas: 'Andrés, Adri y Deolinda, con Ale y Agus' },
+    { nombre: 'Familia Quintana', personas: 'Jorge y Valeria, con Sofi y Mateo' },
+    { nombre: 'Familia Rodas', personas: 'Juan Carlos y Andrea' }
+  ];
+  // pago: 0 = Andrés, 1 = Jorge. Sin "partes", el gasto es del asado y se divide por adulto.
+  const GASTOS = [
+    { nombre: 'Costilla fresca (3,81 kg)', monto: 220980, pago: 0 },
+    { nombre: 'Vacío fresco (1,60 kg)', monto: 136000, pago: 0 },
+    { nombre: 'Bife de chorizo Campo 9 (0,84 kg)', monto: 82320, pago: 0 },
+    { nombre: 'Matambrito de cerdo condimentado (1,06 kg)', monto: 73140, pago: 0 },
+    { nombre: 'Pan de ajo (1 unid.)', monto: 32000, pago: 0 },
+    { nombre: 'Carbón Hot Grill (5 kg)', monto: 30000, pago: 0 },
+    { nombre: 'Condimentos, insumos y varios', nota: 'Incluye mandioca (3 kg), 15.000', monto: 120276, pago: 0 },
+    { nombre: 'Cotillón', monto: 79000, pago: 0, grupo: 'fiesta', partes: [26333, 26333, 26334], nota: 'Partes iguales' },
+    { nombre: 'Decoración', monto: 100000, pago: 0, grupo: 'fiesta', partes: [33333, 33334, 33333], nota: 'Partes iguales' },
+    { nombre: 'Globo loco', monto: 200000, pago: 1, grupo: 'globo', partes: [100000, 100000, 0], nota: 'Mitad Ortiz, mitad Quintana' }
+  ];
+  // Adultos por familia: el asado se divide por adulto, los niños no pagan.
+  const ADULTOS = [3, 2, 2];
+  const PAGADORES = ['Andrés', 'Jorge'];
+
+  const $ = id => document.getElementById(id);
+  const num = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
+  const gs = n => num(n) + ' gs';
+  const suma = lista => lista.reduce((a, b) => a + b, 0);
+  const TOTAL = suma(GASTOS.map(g => g.monto));
+
+  function calcular() {
+    const totalAsado = suma(GASTOS.filter(g => !g.partes).map(g => g.monto));
+    const [q, r] = [1, 2].map(i => Math.round(totalAsado * ADULTOS[i] / suma(ADULTOS)));
+    const asado = [totalAsado - q - r, q, r]; // el redondeo lo absorbe Ortiz
+    const grupo = nombre => FAMILIAS.map((_, i) => suma(GASTOS.filter(g => g.grupo === nombre).map(g => g.partes[i])));
+    const fiesta = grupo('fiesta'), globo = grupo('globo');
+    const corresponde = FAMILIAS.map((_, i) => asado[i] + fiesta[i] + globo[i]);
+    const pagado = FAMILIAS.map((_, i) => suma(GASTOS.filter(g => g.pago === i).map(g => g.monto)));
+    const saldo = pagado.map((p, i) => p - corresponde[i]);
+    return { totalAsado, asado, fiesta, globo, corresponde, pagado, saldo };
+  }
+
+  const llego = i => /^(s[ií]|pagado)$/i.test(String(PAGADO[FAMILIAS[i].nombre.replace('Familia ', '')]).trim());
+
+  function mostrarPagos(c) {
+    $('pagos').innerHTML = [1, 2].map(i => `<li class="${llego(i) ? 'pagado' : ''}">
+      <div class="quien"><strong>${FAMILIAS[i].nombre}</strong><span>${FAMILIAS[i].personas}</span></div>
+      <div class="cierre">${llego(i) ? '<span class="sello">Pagado</span>' : ''}<span class="monto">${num(-c.saldo[i])}</span></div></li>`).join('');
+    const falta = suma([1, 2].filter(i => !llego(i)).map(i => -c.saldo[i]));
+    $('recibe-texto').textContent = falta ? (falta === c.saldo[0] ? 'Andrés recibe' : 'Falta recibir') : 'Todo saldado';
+    $('recibe').textContent = falta ? gs(falta) : '¡Feliz 2027!';
+    return falta;
+  }
+
+  function explicar(c) {
+    const montoGrupo = n => suma(GASTOS.filter(x => x.grupo === n).map(x => x.monto));
+    $('p1').textContent = `La comida y el carbón se dividen entre los ${suma(ADULTOS)} adultos. Los niños no pagan.`;
+    $('p1-cuenta').textContent = `${num(c.totalAsado)} ÷ ${suma(ADULTOS)} = ${num(Math.round(c.totalAsado / suma(ADULTOS)))} gs por adulto`;
+    $('p1-familias').innerHTML = FAMILIAS.map((f, i) => `<tr><th scope="row">${f.nombre}</th><td>${ADULTOS[i]} adultos</td><td>${num(c.asado[i])}</td></tr>`).join('');
+    $('p2').textContent = 'Se divide en partes iguales entre las 3 familias.';
+    $('p2-cuenta').textContent = `${num(montoGrupo('fiesta'))} ÷ 3 = ${num(Math.round(montoGrupo('fiesta') / 3))} gs por familia`;
+    $('p3').textContent = 'Solo entre Ortiz y Quintana, mitad cada una. Rodas no paga. Lo pagó Jorge, por eso se le descuenta a los Quintana.';
+    $('p3-cuenta').textContent = `${num(montoGrupo('globo'))} ÷ 2 = ${num(c.globo[0])} gs por familia`;
+    $('p4').innerHTML = [1, 2].map(i => {
+      const suman = [c.asado[i], c.fiesta[i], c.globo[i]].filter(Boolean);
+      return `<li><strong>${FAMILIAS[i].nombre}</strong><p class="operacion">${suman.map(num).join(' + ')}${c.pagado[i] ? ' \u2212 ' + num(c.pagado[i]) : ''} = <b>${gs(-c.saldo[i])}</b></p></li>`;
+    }).join('');
+  }
+
+  function mostrar() {
+    const c = calcular();
+    const falta = mostrarPagos(c);
+    const fila = (titulo, valores, clase = '') =>
+      `<tr class="${clase}"><th scope="row">${titulo}</th>${valores.map(v => `<td>${v}</td>`).join('')}</tr>`;
+    $('cuentas').innerHTML =
+      fila('Asado', c.asado.map(num)) +
+      fila('Cotillón y decoración', c.fiesta.map(num)) +
+      fila('Globo loco', c.globo.map(num)) +
+      fila('Le corresponde', c.corresponde.map(num), 'fuerte') +
+      fila('Ya pagó', c.pagado.map(num)) +
+      fila('Saldo', c.saldo.map((s, i) => i === 0
+        ? (falta ? `<span class="favor">+${num(falta)}</span>` : '0')
+        : (llego(i) ? '<span class="favor">Pagado</span>' : '\u2212' + num(-s))), 'fuerte');
+    explicar(c);
+  }
+
+  // Fuegos artificiales de fondo
+  const cielo = $('cielo'), g = cielo.getContext('2d');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const TONOS = ['#dccba6', '#f3ead6', '#b9a272'];
+  const azar = (a, b) => a + Math.random() * (b - a);
+  let ancho, alto, chispas = [], cohetes = [], proximo = .3;
+  function medir() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    ancho = cielo.clientWidth; alto = cielo.clientHeight;
+    cielo.width = ancho * d; cielo.height = alto * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function lanzar() {
+    const x = azar(.06, .94) * ancho;
+    cohetes.push({ x, y: alto + 10, vx: azar(-14, 14), meta: azar(.08, .55) * alto, v: azar(.55, .75) * alto });
+  }
+  function estallar(x, y) {
+    if (quieto.matches) return;
+    const c = TONOS[Math.floor(azar(0, 3))], fuerza = azar(.75, 1.25) * Math.min(1, .55 + ancho / 1600);
+    const anillo = (n, v, dura) => {
+      const giro = azar(0, 6);
+      for (let i = 0; i < n; i++) {
+        const a = giro + i / n * Math.PI * 2, u = v * fuerza * azar(.92, 1.08);
+        chispas.push({ x, y, ex: x, ey: y, vx: Math.cos(a) * u, vy: Math.sin(a) * u, t: 0, dura: dura * azar(.8, 1.15), c });
+      }
+    };
+    anillo(44, 250, 2);
+    anillo(26, 150, 1.7);
+    anillo(12, 65, 1.3);
+  }
+  function festejar(n) {
+    if (quieto.matches) return;
+    for (let i = 0; i < n; i++) setTimeout(lanzar, i * 280);
+  }
+  let antes = 0;
+  function cuadro(ahora) {
+    requestAnimationFrame(cuadro);
+    const dt = Math.min((ahora - antes) / 1000, .05);
+    antes = ahora;
+    g.clearRect(0, 0, ancho, alto);
+    g.lineCap = 'round';
+    if ((proximo -= dt) < 0) { lanzar(); proximo = azar(.45, 1.2); }
+
+    // Plena intensidad en la portada; más suave al bajar a leer las cuentas.
+    const brillo = Math.max(.28, 1 - scrollY / alto);
+    g.strokeStyle = TONOS[1]; g.lineWidth = 1.8; g.globalAlpha = .7 * brillo;
+    cohetes = cohetes.filter(k => {
+      const v = k.v * Math.min(1, .25 + (k.y - k.meta) / (alto * .4)); // frena al llegar arriba
+      k.y -= v * dt; k.x += k.vx * dt;
+      if (k.y <= k.meta) { estallar(k.x, k.y); return false; }
+      g.beginPath(); g.moveTo(k.x, k.y); g.lineTo(k.x - k.vx * .05, k.y + v * .06); g.stroke();
+      return true;
+    });
+
+    g.lineWidth = 1.7;
+    chispas = chispas.filter(q => (q.t += dt) < q.dura);
+    for (const q of chispas) {
+      const freno = 1 - 1.9 * dt;
+      q.vx *= freno; q.vy = q.vy * freno + 38 * dt;
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      const cola = Math.min(1, 3.2 * dt); // la estela sigue a la chispa con retraso
+      q.ex += (q.x - q.ex) * cola; q.ey += (q.y - q.ey) * cola;
+      g.globalAlpha = .9 * brillo * (1 - (q.t / q.dura) ** 2);
+      g.strokeStyle = q.c;
+      g.beginPath(); g.moveTo(q.x, q.y); g.lineTo(q.ex, q.ey); g.stroke();
+    }
+    g.globalAlpha = 1;
+  }
+
+  // Cuenta regresiva
+  const MEDIANOCHE = new Date(2027, 0, 1).getTime();
+  let festejado = Date.now() >= MEDIANOCHE;
+  function contar() {
+    const s = Math.ceil((MEDIANOCHE - Date.now()) / 1000);
+    if (s <= 0) {
+      $('cuenta').textContent = '¡Feliz 2027!';
+      $('cuenta-texto').textContent = '';
+      if (!festejado) { festejado = true; festejar(24); }
+      return;
+    }
+    const dias = Math.floor(s / 86400), dos = n => String(n).padStart(2, '0');
+    $('cuenta').textContent = (dias ? dias + (dias === 1 ? ' día ' : ' días ') : '') +
+      [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(dos).join(':');
+  }
+
+  $('total-gastos').textContent = gs(TOTAL);
+  $('gastos').innerHTML = GASTOS.map(x => `<tr><th scope="row">${x.nombre}<small>${x.nota ? x.nota + '. ' : ''}Pagó ${PAGADORES[x.pago]}</small></th><td>${num(x.monto)}</td></tr>`).join('');
+  $('numero').onclick = e => estallar(e.clientX, e.clientY);
+
+  // Al imprimir, el detalle de gastos sale abierto.
+  const detalle = document.querySelector('details');
+  let estabaAbierto;
+  addEventListener('beforeprint', () => { estabaAbierto = detalle.open; detalle.open = true; });
+  addEventListener('afterprint', () => { detalle.open = estabaAbierto; });
+
+  mostrar();
+  contar();
+  setInterval(contar, 1000);
+  medir();
+  addEventListener('resize', medir);
+  if (!quieto.matches) {
+    requestAnimationFrame(cuadro);
+    if ([1, 2].every(llego)) setTimeout(() => festejar(8), 1200);
+  }
+</script>
+</body>
+</html>

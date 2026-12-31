@@ -301,7 +301,7 @@
     $('p2').textContent = 'Se divide en partes iguales entre las 3 familias.';
     $('p2-cuenta').textContent = `${num(montoGrupo('fiesta'))} ÷ 3 = ${num(Math.round(montoGrupo('fiesta') / 3))} gs por familia`;
     $('p3').textContent = 'Solo entre Ortiz y Quintana, mitad cada una. Rodas no paga. Lo pagó Jorge, por eso se le descuenta a los Quintana.';
-    $('p3-cuenta').textContent = `${num(montoGrupo('globo'))} ÷ 2 = ${num(c.globo[0])} gs por familia`;
+    $('p3-cuenta').textContent = `${num(montoGrupo('globo'))} ÷ 2 = ${num(c.globo[0])} gs Ortiz y ${num(c.globo[1])} gs Quintana`;
     $('p4').innerHTML = [1, 2].map(i => {
       const suman = [c.asado[i], c.fiesta[i], c.globo[i]].filter(Boolean);
       return `<li><strong>${FAMILIAS[i].nombre}</strong><p class="operacion">${suman.map(num).join(' + ')}${c.pagado[i] ? ' \u2212 ' + num(c.pagado[i]) : ''} = <b>${gs(-c.saldo[i])}</b></p></li>`;
